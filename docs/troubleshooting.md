@@ -36,14 +36,10 @@ sudo sh -c "echo ':APE-jart:M::jartsr::/usr/bin/ape:' >/proc/sys/fs/binfmt_misc/
 ```
 
 ### Windows
-As mentioned above, on Windows you may need to rename your llamafile by
-adding `.exe` to the filename.
-
-Also as mentioned above, Windows also has a maximum file size limit of 4GB
-for executables. The LLaVA server executable above is just 30MB shy of
-that limit, so it'll work on Windows, but with larger models like
-WizardCoder 13B, you need to store the weights in a separate file. An
-example is provided above; see "Using llamafile with external weights."
+On Windows, add `.exe` to the llamafile's filename. If the bundled
+file exceeds Windows' 4 GB executable size limit, renaming it won't help.
+For larger bundles such as LLaVA 1.5 Q4, use the standalone llamafile
+executable with [external GGUF weights](quickstart.md#using-llamafile-with-external-weights).
 
 On WSL, there are many possible gotchas. One thing that helps solve them
 completely is this:
